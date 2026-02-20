@@ -26,7 +26,7 @@ app.post('/trigger', async (req, res) => {
 
   try {
     const { owner, repo } = getRepoConfig();
-    const octokit = new Octokit({ auth: process.env.GITHUB_TOKEN });
+    const octokit = new Octokit({ auth: process.env.GH_TOKEN });
 
     await octokit.actions.createWorkflowDispatch({
       owner,
