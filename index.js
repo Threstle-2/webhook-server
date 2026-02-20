@@ -43,12 +43,17 @@ app.post('/trigger', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`Server listening on port ${PORT}`);
-  console.log(`Trigger endpoint: POST http://localhost:${PORT}/trigger`);
-  if (process.env.TRIGGER_SECRET) {
-    console.log('Auth: x-trigger-secret header required');
-  } else {
-    console.log('Auth: none (set TRIGGER_SECRET env var to enable)');
-  }
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    const baseUrl = process.env.SERVER_URL || `http://localhost:${PORT}`;
+    console.log(`Server listening on port ${PORT}`);
+    console.log(`Trigger endpoint: POST ${baseUrl}/trigger`);
+    if (process.env.TRIGGER_SECRET) {
+      console.log('Auth: x-trigger-secret header required');
+    } else {
+      console.log('Auth: none (set TRIGGER_SECRET env var to enable)');
+    }
+  });
+}
+
+module.exports = app;
