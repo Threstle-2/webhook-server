@@ -5,7 +5,7 @@ const { Octokit } = require('@octokit/rest');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-const WORKFLOW_FILE = 'daily-workflow.yml';
+const WORKFLOW_FILE = process.env.WORKFLOW_FILE;
 
 function getRepoConfig() {
   const raw = process.env.GITHUB_REPO?.trim();
